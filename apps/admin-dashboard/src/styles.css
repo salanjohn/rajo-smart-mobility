@@ -1,0 +1,147 @@
+/* Design tokens keep the admin dashboard consistent with the Rajo blue and green brand direction. */
+:root {
+  color: #0a2e6f;
+  background: #f5f8fb;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Border-box sizing prevents unexpected overflow in responsive dashboard cards. */
+* {
+  box-sizing: border-box;
+}
+
+/* The body reset removes browser defaults while keeping accessible text rendering. */
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* The shell constrains content width and gives operators readable spacing. */
+.dashboard-shell {
+  display: grid;
+  gap: 24px;
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 40px 20px;
+}
+
+/* Hero styling highlights the portal purpose and current security posture. */
+.hero-card {
+  align-items: center;
+  background: linear-gradient(135deg, #082a63, #0f9d3a);
+  border-radius: 28px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 36px;
+}
+
+/* Small uppercase labels create hierarchy without adding imagery. */
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+/* Headings use large type for quick scanning in an operations room. */
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  margin: 0;
+}
+
+/* The hero copy limits line length for readability. */
+.hero-copy {
+  color: #e7f4ec;
+  max-width: 680px;
+}
+
+/* The security pill communicates that access controls are part of the first release. */
+.security-pill {
+  align-items: center;
+  background: rgb(255 255 255 / 16%);
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+
+/* Metrics automatically fit desktop and mobile layouts. */
+.metric-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* Metric cards provide a high-contrast overview of live operational areas. */
+.metric-card {
+  background: #ffffff;
+  border: 1px solid #dbe7f3;
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgb(10 46 111 / 8%);
+  display: grid;
+  gap: 8px;
+  padding: 22px;
+}
+
+/* Icons inherit the brand color to avoid introducing extra visual noise. */
+.metric-card svg {
+  color: #159947;
+}
+
+/* Metric titles are compact labels above large values. */
+.metric-card p {
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Metric values are emphasized for dashboard scanning. */
+.metric-card strong {
+  font-size: 2.25rem;
+}
+
+/* Supporting details use softer color while remaining accessible. */
+.metric-card span,
+.panel p,
+.panel li {
+  color: #47617d;
+}
+
+/* Panels arrange module lists and security notes side by side where space allows. */
+.panel-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 2fr 1fr;
+}
+
+/* Panels share the same card foundation as metrics. */
+.panel {
+  background: #ffffff;
+  border: 1px solid #dbe7f3;
+  border-radius: 22px;
+  padding: 28px;
+}
+
+/* Accent panels call attention to platform controls and risks. */
+.panel-accent {
+  background: #eaf8ef;
+  border-color: #bce7c8;
+}
+
+/* Mobile layouts stack panels and hero content to avoid horizontal scrolling. */
+@media (max-width: 760px) {
+  .hero-card,
+  .panel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .security-pill {
+    white-space: normal;
+  }
+}

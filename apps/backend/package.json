@@ -1,0 +1,11 @@
+{
+  "name": "@rajo/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Security-first backend API foundation for Rajo Smart Mobility.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
