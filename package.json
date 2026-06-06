@@ -1,0 +1,15 @@
+{
+  "name": "rajo-smart-mobility",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure starter monorepo for Rajo Smart Mobility backend, customer app, driver app, and admin dashboard.",
+  "scripts": {
+    "test": "node --test apps/backend/test/*.test.js",
+    "start:backend": "node apps/backend/src/server.js",
+    "lint:docs": "node -e \"const fs=require('fs'); for (const f of fs.readdirSync('docs')) { if (!f.endsWith('.md')) process.exit(1); }\""
+  },
+  "workspaces": [
+    "apps/backend",
+    "apps/admin-dashboard"
+  ]
+}
